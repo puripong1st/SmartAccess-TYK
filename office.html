@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: 'Sarabun', sans-serif; background: #f9fafb; min-height: 100vh; }
+      h1, h2, h3, .btn-font { font-family: 'Kanit', sans-serif; }
+      .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+      .input-field { background: #ffffff; border: 2px solid #f3f4f6; transition: all 0.2s; }
+      .input-field:focus { border-color: #1e293b; box-shadow: 0 0 0 4px rgba(30, 41, 59, 0.05); }
+    </style>
+</head>
+<body class='flex flex-col items-center justify-center p-4 relative bg-gray-50'>
+<a href='index.html' class='absolute top-4 left-4 z-50 flex items-center gap-2 bg-white px-4 py-2 rounded-full text-gray-600 shadow-sm hover:text-blue-600 transition font-bold text-sm border border-gray-100'><span class='text-lg'>🏠</span> หน้าหลัก</a>
+    <div class='w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-xl'>
+        <div class='bg-gradient-to-r from-emerald-500 to-teal-600 p-8 text-center text-white'>
+            <div class='w-28 h-28 bg-white rounded-full mx-auto flex items-center justify-center shadow-lg mb-4 p-2 text-gray-800'>
+                <svg viewBox="0 0 512 450" xmlns="http://www.w3.org/2000/svg" class="w-28 h-auto mx-auto mb-4 drop-shadow-xl">
+                  <defs>
+                    <linearGradient id="brandColor" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FF512F" stop-opacity="1"/> 
+                      <stop offset="100%" stop-color="#DD2476" stop-opacity="1"/>
+                    </linearGradient>
+                    <filter id="shadow">
+                      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.15"/>
+                    </filter>
+                  </defs>
+                  <style>
+                    @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@500&display=swap');
+                  </style>
+                  <g filter="url(#shadow)">
+                    <path d="M256 60 C210 60, 175 95, 175 140 V180 H160 C143 180, 130 193, 130 210 V350 C130 367, 143 380, 160 380 H352 C369 380, 382 367, 382 350 V210 C382 193, 369 180, 352 180 H337 V140 C337 95, 302 60, 256 60 Z M256 100 C278 100, 297 118, 297 140 V180 H215 V140 C215 118, 234 100, 256 100 Z M256 250 C267 250, 276 259, 276 270 C276 277, 272 284, 266 287 L270 320 H242 L246 287 C240 284, 236 277, 236 270 C236 259, 245 250, 256 250 Z" fill="url(#brandColor)"/>
+                    <path d="M382 210 h40 l20-30 M382 250 h60 l30 40 M382 290 h30 l20 30" stroke="url(#brandColor)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+                    <circle cx="442" cy="180" r="6" fill="#DD2476"/>
+                    <circle cx="472" cy="290" r="6" fill="#DD2476"/>
+                    <text x="256" y="430" font-family="'Mitr', sans-serif" font-size="52" font-weight="500" fill="#374151" text-anchor="middle" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">ต้มยำกุ้งพระนคร</text>
+                  </g>
+                </svg>
+            </div>
+            <h1 class='text-2xl font-bold mt-2'>Visitor Registration</h1>
+            <p class='text-emerald-100 text-sm'>ลงทะเบียนผู้มาติดต่อ</p>
+        </div>
+        
+        <div class='p-8'>
+            <form action='/office/request' method='POST' class='space-y-5'>
+                <div>
+                    <label class='block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1 ml-1'>ชื่อ-นามสกุล (Name)</label>
+                    <input type='text' name='fullname' required class='w-full px-4 py-3 rounded-xl input-field outline-none text-gray-700 placeholder-gray-400 bg-gray-50 border border-gray-200 focus:bg-white focus:border-emerald-400 transition shadow-sm' placeholder='ระบุชื่อของคุณ'>
+                </div>
+                <div>
+                    <label class='block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1 ml-1'>แผนกที่ติดต่อ (Department)</label>
+                    <select name='dept' class='w-full px-4 py-3 rounded-xl input-field outline-none text-gray-700 bg-gray-50 border border-gray-200 focus:bg-white focus:border-emerald-400 transition shadow-sm'>
+                        <option>ฝ่ายบุคคล (HR)</option>
+                        <option>บัญชี (Accounting)</option>
+                        <option>ไอที (IT Support)</option>
+                        <option>จัดซื้อ (Purchasing)</option>
+                        <option>อื่นๆ (Other)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class='block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1 ml-1'>ติดต่อเรื่อง (Reason/Note)</label>
+                    <input type='text' name='note' required class='w-full px-4 py-3 rounded-xl input-field outline-none text-gray-700 placeholder-gray-400 bg-gray-50 border border-gray-200 focus:bg-white focus:border-emerald-400 transition shadow-sm' placeholder='เช่น สัมภาษณ์งาน, เสนอขาย...'>
+                </div>
+                <button type='submit' class='w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-emerald-500/30 transform transition hover:-translate-y-1 active:scale-95'>📩 ส่งคำขอ (Submit)</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: 'Sarabun', sans-serif; background: #f9fafb; min-height: 100vh; }
+      h1, h2, h3, .btn-font { font-family: 'Kanit', sans-serif; }
+      .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+      .input-field { background: #ffffff; border: 2px solid #f3f4f6; transition: all 0.2s; }
+      .input-field:focus { border-color: #1e293b; box-shadow: 0 0 0 4px rgba(30, 41, 59, 0.05); }
+      
+      /* Toast CSS */
+      #toast-container { position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 10000; width: 90%; max-width: 320px; }
+      .toast { background: #1e293b; color: white; padding: 1rem; border-radius: 1rem; margin-bottom: 0.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); 
+               animation: slideDown 0.3s ease-out, fadeOut 0.5s ease-in 2.5s forwards; display: flex; align-items: center; gap: 10px; font-family: 'Kanit'; }
+      @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+    </style>
+    <script>
+      function showToast(msg) {
+        const container = document.getElementById('toast-container') || (() => {
+          const c = document.createElement('div'); c.id = 'toast-container';
+          document.body.appendChild(c); return c;
+        })();
+        const t = document.createElement('div'); t.className = 'toast';
+        t.innerHTML = '<span>✨</span>' + msg;
+        container.appendChild(t);
+        setTimeout(() => t.remove(), 3500);
+      }
+      
+      window.addEventListener('load', () => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('save')) showToast('บันทึกการตั้งค่าสำเร็จ');
+        if (params.has('action')) showToast('ดำเนินการเรียบร้อย');
+      });
+    </script>
+</head>
+<body class='bg-gray-50 min-h-screen pb-20'>
+    
+    <div class='bg-white shadow-sm sticky top-0 z-50'>
+        <div class='max-w-md mx-auto px-4 py-3 flex justify-between items-center'>
+            <h1 class='text-lg font-bold text-gray-800 flex items-center'><span class='mr-2'>🏫</span>School Admin</h1>
+            
+            <form action='index.html' method='GET'>
+                <button class='text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded-full font-bold text-gray-600 transition'>Log out</button>
+            </form>
+        </div>
+    </div>
+
+    <div class='max-w-md mx-auto p-4 space-y-4'>
+        <div class='bg-white rounded-2xl shadow-sm p-6 text-center border border-gray-100'>
+            <svg viewBox="0 0 512 450" xmlns="http://www.w3.org/2000/svg" class="w-28 h-auto mx-auto mb-4 drop-shadow-xl">
+              <defs>
+                <linearGradient id="brandColor" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF512F" stop-opacity="1"/> 
+                  <stop offset="100%" stop-color="#DD2476" stop-opacity="1"/>
+                </linearGradient>
+                <filter id="shadow">
+                  <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.15"/>
+                </filter>
+              </defs>
+              <style>
+                @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@500&display=swap');
+              </style>
+              <g filter="url(#shadow)">
+                <path d="M256 60 C210 60, 175 95, 175 140 V180 H160 C143 180, 130 193, 130 210 V350 C130 367, 143 380, 160 380 H352 C369 380, 382 367, 382 350 V210 C382 193, 369 180, 352 180 H337 V140 C337 95, 302 60, 256 60 Z M256 100 C278 100, 297 118, 297 140 V180 H215 V140 C215 118, 234 100, 256 100 Z M256 250 C267 250, 276 259, 276 270 C276 277, 272 284, 266 287 L270 320 H242 L246 287 C240 284, 236 277, 236 270 C236 259, 245 250, 256 250 Z" fill="url(#brandColor)"/>
+                <path d="M382 210 h40 l20-30 M382 250 h60 l30 40 M382 290 h30 l20 30" stroke="url(#brandColor)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+                <circle cx="442" cy="180" r="6" fill="#DD2476"/>
+                <circle cx="472" cy="290" r="6" fill="#DD2476"/>
+                <text x="256" y="430" font-family="'Mitr', sans-serif" font-size="52" font-weight="500" fill="#374151" text-anchor="middle" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">ต้มยำกุ้งพระนคร</text>
+              </g>
+            </svg>
+            
+            <div class='text-gray-500 text-sm mb-2 font-bold uppercase tracking-wide'>Current Status</div>
+            
+            <div class='text-4xl font-bold text-red-500 flex justify-center items-center'><span class='mr-2'>🔒</span> LOCKED</div>
+            </div>
+        
+        <div class='grid grid-cols-2 gap-3'>
+            <a href='#' onclick="showToast('คำสั่ง: Force Open')" class='bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl text-center font-bold shadow-lg transition transform active:scale-95 flex flex-col justify-center items-center'><span class='text-2xl mb-1'>🔓</span>Force Open</a>
+            <a href='#' onclick="showToast('คำสั่ง: Lock Now')" class='bg-gray-800 hover:bg-gray-900 text-white py-4 rounded-xl text-center font-bold shadow-lg transition transform active:scale-95 flex flex-col justify-center items-center'><span class='text-2xl mb-1'>🔒</span>Lock Now</a>
+        </div>
+        
+        <div class='bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden'>
+            <div class='bg-gray-50 px-4 py-3 border-b border-gray-100'><h3 class='font-bold text-gray-800 flex items-center gap-2'>⚙️ ตั้งค่าอนุมัติอัตโนมัติ (จันทร์-ศุกร์)</h3></div>
+            
+            <form action='#' onsubmit="showToast('บันทึกการตั้งค่าแล้ว'); return false;" method='POST' class='p-5 space-y-4'>
+                <div class='flex items-center justify-between bg-gray-50 p-3 rounded-lg border border-gray-200'>
+                    <div><div class='font-bold text-sm text-gray-800'>เปิดใช้งานระบบอัตโนมัติ</div><div class='text-xs text-gray-500'>เฉพาะ จันทร์ - ศุกร์ เท่านั้น</div></div>
+                    <label class='relative inline-flex items-center cursor-pointer'>
+                        <input type='checkbox' name='auto_enabled' value='1' checked class='sr-only peer'>
+                        <div class='w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500'></div>
+                    </label>
+                </div>
+                
+                <div class='text-xs text-gray-500 space-y-1 bg-yellow-50 p-3 rounded-lg border border-yellow-100'>
+                    <div class='font-bold text-yellow-700 mb-1'>ℹ️ เงื่อนไขการทำงาน:</div>
+                    <div>✅ <b>ทำงาน:</b> เฉพาะวันจันทร์ - ศุกร์ และอยู่ในช่วงเวลาด้านล่าง</div>
+                    <div>❌ <b>ไม่ทำงาน:</b> วันเสาร์-อาทิตย์ หรือ นอกเวลา (ต้องกดรับเอง)</div>
+                </div>
+                
+                <div class='grid grid-cols-2 gap-4'>
+                    <div><label class='block text-xs font-bold text-gray-500 uppercase mb-1'>เวลาเริ่ม (Start)</label><div class='relative'><input type='number' name='start_h' min='0' max='23' value='8' class='w-full bg-white border border-gray-300 rounded-lg py-2 px-3 text-center font-bold text-gray-800 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition shadow-sm'><span class='absolute right-3 top-2 text-gray-400 text-sm'>:00</span></div></div>
+                    <div><label class='block text-xs font-bold text-gray-500 uppercase mb-1'>สิ้นสุด (End)</label><div class='relative'><input type='number' name='end_h' min='0' max='23' value='16' class='w-full bg-white border border-gray-300 rounded-lg py-2 px-3 text-center font-bold text-gray-800 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition shadow-sm'><span class='absolute right-3 top-2 text-gray-400 text-sm'>:00</span></div></div>
+                </div>
+                
+                <button type='submit' class='w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 rounded-lg shadow-md transition transform active:scale-95 flex justify-center items-center gap-2'>💾 บันทึกการตั้งค่า</button>
+            </form>
+        </div>
+
+        <h3 class='text-sm font-bold text-gray-500 uppercase mb-3 ml-1'>นักเรียนที่รอเข้าห้อง</h3>
+        <div class='space-y-3'>
+            <div class='text-center py-6 text-gray-400 border border-dashed rounded-xl'>- ว่างเปล่า -</div>
+        </div>
+  
+        <div class='mt-8 bg-white rounded-xl shadow-sm p-4 border border-gray-100'>
+            <h3 class='text-xs font-bold text-gray-400 uppercase mb-3'>📂 System Logs</h3>
+            <div class='flex gap-2'>
+                <a href='#' class='flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2 rounded-lg text-center text-sm transition'>⬇️ Download</a>
+                <a href='#' onclick='return confirm("ล้างประวัติทั้งหมด?")' class='flex-1 bg-red-50 hover:bg-red-100 text-red-600 font-bold py-2 rounded-lg text-center text-sm transition'>🗑️ Clear</a>
+            </div>
+        </div>
+  
+        <div class='fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 flex justify-around text-xs font-bold text-gray-400 shadow-lg'>
+            <a href='admin_house.html'  class='flex flex-col items-center hover:text-gray-600'><span class='text-xl'>🏠</span>House</a>
+            <a href='admin_office.html'  class='flex flex-col items-center hover:text-gray-600'><span class='text-xl'>🏢</span>Office</a>
+            <a href='admin_school.html' class='flex flex-col items-center text-pink-500'><span class='text-xl'>🏫</span>School</a>
+        </div>
+    </div>
+</body>
+</html>
